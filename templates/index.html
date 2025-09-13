@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🏠 House Price Predictor</h1>
+
+        <form action="/predict" method="post">
+            <label for="size_sqrt">House Size (sq. ft.):</label>
+            <input type="number" id="size_sqrt" name="size_sqrt" required>
+
+            <label for="bedrooms">Number of Bedrooms:</label>
+            <input type="number" id="bedrooms" name="bedrooms" required>
+
+            <label for="age_years">House Age (years):</label>
+            <input type="number" id="age_years" name="age_years" required>
+
+            <button type="submit">Predict Price</button>
+        </form>
+
+        {% if prediction %}
+            <h2 class="button">Predicted Price: ${{ prediction }}</h2>
+        {% endif %}
+    </div>
+</body>
+</html>
